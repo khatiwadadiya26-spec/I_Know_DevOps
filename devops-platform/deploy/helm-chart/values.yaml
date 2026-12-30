@@ -1,0 +1,54 @@
+replicaCount: 2
+
+backend:
+  image:
+    repository: yourdockerhubuser/task-manager-backend
+    tag: latest  # backend-tag
+    pullPolicy: IfNotPresent
+  resources:
+    requests:
+      memory: "128Mi"
+      cpu: "125m"
+    limits:
+      memory: "256Mi"
+      cpu: "250m"
+  service:
+    type: ClusterIP
+    port: 8000
+
+frontend:
+  image:
+    repository: yourdockerhubuser/task-manager-frontend
+    tag: latest  # frontend-tag
+    pullPolicy: IfNotPresent
+  resources:
+    requests:
+      memory: "32Mi"
+      cpu: "25m"
+    limits:
+      memory: "64Mi"
+      cpu: "50m"
+  service:
+    type: NodePort
+    port: 80
+    nodePort: 30080
+
+postgres:
+  image:
+    repository: postgres
+    tag: "16-alpine"
+    pullPolicy: IfNotPresent
+  resources:
+    requests:
+      memory: "128Mi"
+      cpu: "125m"
+    limits:
+      memory: "256Mi"
+      cpu: "250m"
+  service:
+    type: ClusterIP
+    port: 5432
+  storage:
+    size: 1Gi
+
+namespace: task-manager
